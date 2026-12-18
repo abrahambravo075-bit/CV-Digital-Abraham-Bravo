@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraham Enrique Bravo Marenco | Ingeniería Industrial, BI &amp; Análisis de Datos</title>
+    
+    <!-- Google Fonts: Inter y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#000B70',
+                            light: '#1A2694',
+                            dark: '#00074D',
+                        },
+                        tealtech: {
+                            DEFAULT: '#70B7AA',
+                            light: '#90CCC1',
+                            dark: '#4D9285',
+                        },
+                        warmbeige: {
+                            DEFAULT: '#B4A792',
+                            light: '#CBC0AF',
+                            dark: '#8E806A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Estilos personalizados y animaciones suaves */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animación de entrada al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación de barras de progreso */
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Acordeón suave para experiencia */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .accordion-content.open {
+            max-height: 600px;
+            opacity: 1;
+        }
+
+        /* Toast notification */
+        #toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Fondo decorativo sutil */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(112, 183, 170, 0.18) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(112, 183, 170, 0.1) 1px, transparent 1px);
+        }
+
+        /* Optimización para impresión / Exportar PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #1e293b !important;
+                font-size: 10.5pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .accordion-content {
+                max-height: none !important;
+                opacity: 1 !important;
+            }
+            .shadow-lg, .shadow-xl, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+            }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                padding-top: 1.25rem !important;
+                padding-bottom: 1.25rem !important;
+            }
+            .print-card {
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .skill-bar-fill {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            a {
+                text-decoration: none !important;
+                color: inherit !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-tealtech/30 selection:text-navy dark:selection:text-tealtech-light">
+
+    <!-- Barra de navegación superior fija -->
+    <header class="no-print sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Iniciales -->
+                <a href="#perfil" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-navy to-tealtech flex items-center justify-center text-white font-display font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+                        AB
+                    </div>
+                    <div class="hidden sm:block leading-tight">
+                        <span class="block font-display font-bold text-sm text-navy dark:text-white">Abraham Bravo</span>
+                        <span class="block text-[11px] text-slate-500 dark:text-slate-400">Ingeniería Industrial &amp; BI</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#perfil" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Perfil</a>
+                    <a href="#experiencia" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Experiencia</a>
+                    <a href="#habilidades" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Habilidades</a>
+                    <a href="#formacion" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Formación</a>
+                    <a href="#certificaciones" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Certificaciones</a>
+                    <a href="#referencias" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Referencias</a>
+                </nav>
+
+                <!-- Botones de acción rápida -->
+                <div class="flex items-center gap-2">
+                    <button onclick="copyToClipboard('Abraham Enrique Bravo Marenco | Tel: +505 7766-6789 | Correo: abrahambravo075@gmail.com | Ciudad Sandino, Managua, Nicaragua', 'Datos de contacto completos copiados')" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-navy dark:text-tealtech bg-tealtech/15 hover:bg-tealtech/25 dark:bg-tealtech/10 dark:hover:bg-tealtech/20 transition-colors border border-tealtech/30">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copiar Contacto</span>
+                    </button>
+
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-navy hover:bg-navy-light dark:bg-tealtech-dark dark:hover:bg-tealtech transition-colors shadow-sm">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden sm:inline">Imprimir / PDF</span>
+                    </button>
+
+                    <!-- Botón Modo Claro / Oscuro -->
+                    <button id="themeToggle" aria-label="Cambiar tema" class="p-2 rounded-lg text-slate-600 hover:text-navy dark:text-slate-300 dark:hover:text-tealtech bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Botón menú móvil -->
+                    <button id="mobileMenuBtn" aria-label="Abrir menú" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+            <a href="#perfil" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Perfil</a>
+            <a href="#experiencia" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experiencia</a>
+            <a href="#habilidades" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Habilidades</a>
+            <a href="#formacion" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Formación</a>
+            <a href="#certificaciones" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Certificaciones</a>
+            <a href="#referencias" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Referencias</a>
+            <button onclick="copyToClipboard('Abraham Enrique Bravo Marenco | Tel: +505 7766-6789 | Correo: abrahambravo075@gmail.com | Ciudad Sandino, Managua, Nicaragua', 'Datos de contacto completos copiados')" class="w-full mt-2 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-navy dark:text-tealtech bg-tealtech/15 border border-tealtech/30">
+                <i class="fa-regular fa-copy"></i> Copiar Contacto Completo
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO / ENCABEZADO -->
+        <section id="perfil" class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none bg-grid-pattern print-card">
+            <!-- Acento superior degradado -->
+            <div class="h-2 w-full bg-gradient-to-r from-navy via-tealtech to-warmbeige"></div>
+
+            <div class="p-6 sm:p-10 lg:p-12">
+                <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
+                    
+                    <!-- Foto de Perfil Ejecutiva Fija con respaldo AB -->
+                    <div class="flex flex-col items-center sm:items-start shrink-0">
+                        <div class="relative p-1 rounded-full bg-gradient-to-br from-navy via-tealtech to-navy shadow-xl group">
+                            <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center border-4 border-tealtech/70 dark:border-tealtech overflow-hidden relative">
+                                <!--
+                                    NOTA DE DESPLIEGUE (GitHub Pages / Netlify / Local):
+                                    Mantén el archivo "perfil.jpg" (o "perfil.jpeg") en la misma carpeta que este index.html.
+                                -->
+                                <img id="profilePhoto"
+                                     src="perfil.jpg"
+                                     alt="Abraham Enrique Bravo Marenco"
+                                     class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                     onerror="if(!this.dataset.triedJpeg){this.dataset.triedJpeg='true';this.src='perfil.jpeg';}else{this.classList.add('hidden'); document.getElementById('profileFallback').classList.remove('hidden'); document.getElementById('profileFallback').classList.add('flex');}" />
+                                <div id="profileFallback" class="hidden w-full h-full items-center justify-center bg-white dark:bg-slate-900">
+                                    <span class="font-display font-extrabold text-4xl sm:text-5xl bg-gradient-to-br from-navy to-tealtech bg-clip-text text-transparent">AB</span>
+                                </div>
+                            </div>
+                            <span title="Disponible" class="absolute top-3 right-3 w-4 h-4 rounded-full bg-emerald-500 border-[2.5px] border-white dark:border-slate-900 shadow"></span>
+                        </div>
+                        <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-medium">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            Disponible para proyectos estratégicos / BI
+                        </div>
+                    </div>
+
+                    <!-- Información Principal -->
+                    <div class="flex-1 space-y-5">
+                        <div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white leading-tight">
+                                Abraham Enrique Bravo Marenco
+                            </h1>
+                            <p class="mt-2 text-lg sm:text-xl font-semibold text-tealtech-dark dark:text-tealtech">
+                                Ingeniero Industrial <span class="text-warmbeige mx-1">|</span> Análisis de Datos, BI &amp; Estrategia Comercial
+                            </p>
+                        </div>
+
+                        <!-- Badges Destacados -->
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-navy/5 dark:bg-navy-light/20 text-navy dark:text-blue-200 border border-navy/15 dark:border-blue-500/30">
+                                <i class="fa-solid fa-chart-line text-tealtech-dark dark:text-tealtech"></i>
+                                +3 años de experiencia en BI y Datos
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-tealtech/15 dark:bg-tealtech/10 text-tealtech-dark dark:text-tealtech border border-tealtech/30">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                Máster en curso (EUDE Madrid)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-warmbeige/15 dark:bg-warmbeige/10 text-warmbeige-dark dark:text-warmbeige-light border border-warmbeige/30">
+                                <i class="fa-solid fa-brain"></i>
+                                Especialidad en IA para los Negocios
+                            </span>
+                        </div>
+
+                        <!-- Resumen Ejecutivo -->
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 max-w-4xl">
+                            Ingeniero industrial con más de 3 años de experiencia en análisis de datos, inteligencia de negocios e investigación de mercado. Especializado en análisis de precios y estrategias de ventas, transformo datos de compras, ventas e inventarios en tableros de Power BI e informes ejecutivos que respaldan decisiones comerciales. Busco aportar a la mejora de procesos y al cumplimiento de metas, con foco en eficiencia, calidad y satisfacción del cliente.
+                        </p>
+
+                        <!-- Datos de contacto con botón para copiar -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <button onclick="copyToClipboard('+505 7766-6789', 'Teléfono copiado al portapapeles')" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-tealtech/10 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-all text-left">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg bg-navy/10 dark:bg-tealtech/15 text-navy dark:text-tealtech flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone text-sm"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-400">Teléfono</span>
+                                        <span class="block text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">+505 7766-6789</span>
+                                    </div>
+                                </div>
+                                <i class="fa-regular fa-copy text-slate-400 group-hover:text-tealtech-dark dark:group-hover:text-tealtech transition-colors no-print"></i>
+                            </button>
+
+                            <button onclick="copyToClipboard('abrahambravo075@gmail.com', 'Correo electrónico copiado')" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-tealtech/10 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-all text-left">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg bg-navy/10 dark:bg-tealtech/15 text-navy dark:text-tealtech flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope text-sm"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-400">Correo</span>
+                                        <span class="block text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">abrahambravo075@gmail.com</span>
+                                    </div>
+                                </div>
+                                <i class="fa-regular fa-copy text-slate-400 group-hover:text-tealtech-dark dark:group-hover:text-tealtech transition-colors no-print"></i>
+                            </button>
+
+                            <button onclick="copyToClipboard('Ciudad Sandino, Managua, Nicaragua', 'Ubicación copiada')" class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-tealtech/10 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 transition-all text-left">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg bg-navy/10 dark:bg-tealtech/15 text-navy dark:text-tealtech flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot text-sm"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="block text-[11px] font-medium uppercase tracking-wider text-slate-400">Ubicación</span>
+                                        <span class="block text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">Ciudad Sandino, Managua</span>
+                                    </div>
+                                </div>
+                                <i class="fa-regular fa-copy text-slate-400 group-hover:text-tealtech-dark dark:group-hover:text-tealtech transition-colors no-print"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EXPERIENCIA LABORAL -->
+        <section id="experiencia" class="reveal scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-2 text-tealtech-dark dark:text-tealtech font-semibold text-xs uppercase tracking-widest mb-1">
+                        <i class="fa-solid fa-briefcase"></i> Trayectoria Profesional
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy dark:text-white">Experiencia Laboral</h2>
+                </div>
+
+                <!-- Filtros por área -->
+                <div class="no-print flex flex-wrap gap-2" id="expFilters">
+                    <button data-filter="all" class="exp-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-navy text-white dark:bg-tealtech dark:text-slate-950 shadow-sm">
+                        Todas
+                    </button>
+                    <button data-filter="bi" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech">
+                        BI &amp; Comercial
+                    </button>
+                    <button data-filter="ops" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech">
+                        Operaciones &amp; Logística
+                    </button>
+                </div>
+            </div>
+
+            <!-- Línea de tiempo interactiva -->
+            <div class="relative space-y-5 before:hidden sm:before:block before:content-[''] before:absolute before:left-[23px] before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-tealtech before:via-navy/30 before:to-warmbeige">
+                
+                <!-- Experiencia 1 -->
+                <div class="exp-item relative sm:pl-14" data-category="bi">
+                    <div class="hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-full bg-white dark:bg-slate-900 border-4 border-tealtech items-center justify-center shadow-sm z-10">
+                        <i class="fa-solid fa-chart-pie text-navy dark:text-tealtech text-sm"></i>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all overflow-hidden print-card">
+                        <button onclick="toggleAccordion(this)" class="w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tealtech/20 text-tealtech-dark dark:text-tealtech border border-tealtech/30">Actual</span>
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>Abr 2026 - actualidad</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy dark:text-white">Coordinador Posventa y Desarrollador de Ventas Institucionales</h3>
+                                <p class="text-sm font-medium text-warmbeige-dark dark:text-warmbeige">Productora de Plásticos S.A. (Proplasa)</p>
+                            </div>
+                            <div class="no-print flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                <span class="hidden sm:inline">Ver responsabilidades</span>
+                                <i class="fa-solid fa-chevron-down accordion-icon transition-transform duration-300 rotate-180"></i>
+                            </div>
+                        </button>
+                        <div class="accordion-content open px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800/80">
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Coordino el proceso integral de posventa, asegurando la satisfacción del cliente y el cumplimiento de los estándares de marca.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Diseño e imparto capacitaciones técnicas y operativas sobre garantías, atención al cliente y manejo de productos.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Consolido y analizo reportes de compras, ventas e inventarios (tablas PSI) para decisiones comerciales estratégicas.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Elaboro informes ejecutivos de desempeño de producto, identificando mejoras en rotación de inventarios y penetración de mercado.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Diseño tableros interactivos en Power BI para monitorear en tiempo real KPIs comerciales y operacionales.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 2 -->
+                <div class="exp-item relative sm:pl-14" data-category="ops">
+                    <div class="hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-full bg-white dark:bg-slate-900 border-4 border-navy/70 dark:border-tealtech/60 items-center justify-center shadow-sm z-10">
+                        <i class="fa-solid fa-boxes-stacked text-navy dark:text-tealtech text-sm"></i>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all overflow-hidden print-card">
+                        <button onclick="toggleAccordion(this)" class="w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>Mar 2025 - Abr 2026</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy dark:text-white">Control de Inventario</h3>
+                                <p class="text-sm font-medium text-warmbeige-dark dark:text-warmbeige">Distribuidora Cesar Guerrero S.A. (Dicegsa)</p>
+                            </div>
+                            <div class="no-print flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                <span class="hidden sm:inline">Ver responsabilidades</span>
+                                <i class="fa-solid fa-chevron-down accordion-icon transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                        <div class="accordion-content px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800/80">
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Monitoreé entradas y salidas, y validé el ingreso y almacenaje de productos.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Apliqué procesos de control interno con sistema WMS.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Generé reportes de control de inventarios en tiempo real con Power BI.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Evalué la eficiencia de la gestión de stock y la rotación de activos.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 3 -->
+                <div class="exp-item relative sm:pl-14" data-category="bi">
+                    <div class="hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-full bg-white dark:bg-slate-900 border-4 border-navy/50 dark:border-tealtech/40 items-center justify-center shadow-sm z-10">
+                        <i class="fa-solid fa-headset text-navy dark:text-tealtech text-sm"></i>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all overflow-hidden print-card">
+                        <button onclick="toggleAccordion(this)" class="w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>Feb 2023 - Feb 2025</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy dark:text-white">Ejecutivo de Call Center</h3>
+                                <p class="text-sm font-medium text-warmbeige-dark dark:text-warmbeige">Farmacéuticos y Conexos S.A.</p>
+                            </div>
+                            <div class="no-print flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                <span class="hidden sm:inline">Ver responsabilidades</span>
+                                <i class="fa-solid fa-chevron-down accordion-icon transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                        <div class="accordion-content px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800/80">
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Realicé llamadas a clientes de fármacos y productos de consumo.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Preparé planes de venta y de recuperación de cartera, y amplié la cartera de clientes.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Elaboré reportes mensuales de ventas.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiencia 4 -->
+                <div class="exp-item relative sm:pl-14" data-category="ops">
+                    <div class="hidden sm:flex absolute left-0 top-6 w-12 h-12 rounded-full bg-white dark:bg-slate-900 border-4 border-warmbeige items-center justify-center shadow-sm z-10">
+                        <i class="fa-solid fa-truck-ramp-box text-navy dark:text-tealtech text-sm"></i>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all overflow-hidden print-card">
+                        <button onclick="toggleAccordion(this)" class="w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>Feb 2021 - Feb 2023</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy dark:text-white">Auxiliar de Logística</h3>
+                                <p class="text-sm font-medium text-warmbeige-dark dark:text-warmbeige">Farmacéuticos y Conexos S.A.</p>
+                            </div>
+                            <div class="no-print flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                <span class="hidden sm:inline">Ver responsabilidades</span>
+                                <i class="fa-solid fa-chevron-down accordion-icon transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                        <div class="accordion-content px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800/80">
+                            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Preparé y alisté pedidos de fármacos y productos de consumo; embalaje y empaque.</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-tealtech mt-1 shrink-0 text-xs"></i><span>Participé en levantamientos de inventario general y cíclico.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. HABILIDADES Y STACK TECNOLÓGICO -->
+        <section id="habilidades" class="reveal scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-2 text-tealtech-dark dark:text-tealtech font-semibold text-xs uppercase tracking-widest mb-1">
+                        <i class="fa-solid fa-microchip"></i> Dominio Técnico
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy dark:text-white">Habilidades y Stack Tecnológico</h2>
+                </div>
+
+                <!-- Pestañas / Filtros -->
+                <div class="no-print flex flex-wrap gap-2" id="skillTabs">
+                    <button data-skill-tab="all" class="skill-tab-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-navy text-white dark:bg-tealtech dark:text-slate-950 shadow-sm">
+                        Todas
+                    </button>
+                    <button data-skill-tab="data" class="skill-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech">
+                        Analítica &amp; BI
+                    </button>
+                    <button data-skill-tab="sys" class="skill-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech">
+                        Sistemas &amp; Operaciones
+                    </button>
+                    <button data-skill-tab="soft" class="skill-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech">
+                        Competencias
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Analítica de Datos & BI -->
+                <div class="skill-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm print-card" data-skill-cat="data">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-tealtech/15 text-tealtech-dark dark:text-tealtech flex items-center justify-center">
+                            <i class="fa-solid fa-chart-column text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Analítica de Datos &amp; BI</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Power BI</span><span class="text-tealtech-dark dark:text-tealtech">95%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy to-tealtech" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>DAX</span><span class="text-tealtech-dark dark:text-tealtech">90%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy to-tealtech" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Excel Avanzado</span><span class="text-tealtech-dark dark:text-tealtech">95%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy to-tealtech" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Power Query</span><span class="text-tealtech-dark dark:text-tealtech">90%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy to-tealtech" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Python</span><span class="text-tealtech-dark dark:text-tealtech">78%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy to-tealtech" data-width="78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistemas & Operaciones -->
+                <div class="skill-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm print-card" data-skill-cat="sys">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-navy/10 dark:bg-blue-500/15 text-navy dark:text-blue-300 flex items-center justify-center">
+                            <i class="fa-solid fa-server text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Sistemas &amp; Operaciones</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Control de Inventarios</span><span class="text-navy dark:text-blue-300">95%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy-light to-navy" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>SAP Business One</span><span class="text-navy dark:text-blue-300">85%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy-light to-navy" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Oracle WMS</span><span class="text-navy dark:text-blue-300">88%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy-light to-navy" data-width="88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1">
+                                <span>Softland ERP</span><span class="text-navy dark:text-blue-300">82%</span>
+                            </div>
+                            <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-navy-light to-navy" data-width="82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competencias Profesionales -->
+                <div class="skill-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm print-card" data-skill-cat="soft">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-warmbeige/20 text-warmbeige-dark dark:text-warmbeige-light flex items-center justify-center">
+                            <i class="fa-solid fa-users-gear text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Competencias Profesionales</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <i class="fa-solid fa-magnifying-glass-chart text-tealtech text-sm"></i>
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Análisis</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <i class="fa-solid fa-pen-nib text-tealtech text-sm"></i>
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Redacción</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <i class="fa-solid fa-bolt text-tealtech text-sm"></i>
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Aprendizaje rápido</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <i class="fa-solid fa-rocket text-tealtech text-sm"></i>
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Proactividad</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <i class="fa-solid fa-clock text-tealtech text-sm"></i>
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Puntualidad</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <i class="fa-solid fa-shield-halved text-tealtech text-sm"></i>
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Responsabilidad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FORMACIÓN ACADÉMICA -->
+        <section id="formacion" class="reveal scroll-mt-24">
+            <div class="mb-6">
+                <div class="flex items-center gap-2 text-tealtech-dark dark:text-tealtech font-semibold text-xs uppercase tracking-widest mb-1">
+                    <i class="fa-solid fa-graduation-cap"></i> Educación
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy dark:text-white">Formación Académica</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-tealtech/60 transition-colors print-card">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tealtech/20 text-tealtech-dark dark:text-tealtech border border-tealtech/30">En curso</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Nov 2026 - actualidad</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white">Máster en Dirección de Empresas y Gestión de Proyectos</h3>
+                    <p class="mt-1 text-sm font-medium text-warmbeige-dark dark:text-warmbeige">EUDE Business School, Madrid, España</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-tealtech/60 transition-colors print-card">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tealtech/20 text-tealtech-dark dark:text-tealtech border border-tealtech/30">En curso</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Nov 2026 - actualidad</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white">Especialidad en Inteligencia Artificial para los Negocios</h3>
+                    <p class="mt-1 text-sm font-medium text-warmbeige-dark dark:text-warmbeige">EUDE Business School, Madrid, España</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-navy/40 transition-colors print-card">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-navy/10 dark:bg-blue-500/20 text-navy dark:text-blue-200">Titulado</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Ene 2020 - Ene 2026</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white">Ingeniería Industrial</h3>
+                    <p class="mt-1 text-sm font-medium text-warmbeige-dark dark:text-warmbeige">Universidad de Managua (UdeM)</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-warmbeige transition-colors print-card">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-warmbeige/20 text-warmbeige-dark dark:text-warmbeige-light">Completado</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">2016</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white">Bachiller</h3>
+                    <p class="mt-1 text-sm font-medium text-warmbeige-dark dark:text-warmbeige">Colegio San Francisco Xavier Fe y Alegría</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CURSOS Y CERTIFICACIONES -->
+        <section id="certificaciones" class="reveal scroll-mt-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-2 text-tealtech-dark dark:text-tealtech font-semibold text-xs uppercase tracking-widest mb-1">
+                        <i class="fa-solid fa-certificate"></i> Educación Continua
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-navy dark:text-white">Cursos y Certificaciones</h2>
+                </div>
+
+                <div class="no-print flex flex-col sm:flex-row gap-3">
+                    <!-- Buscador rápido -->
+                    <div class="relative">
+                        <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="certSearch" type="text" placeholder="Buscar curso o institución..." class="pl-8 pr-3 py-1.5 w-full sm:w-56 rounded-full text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-tealtech text-slate-700 dark:text-slate-200">
+                    </div>
+                    <!-- Filtros -->
+                    <div class="flex flex-wrap gap-1.5" id="certFilters">
+                        <button data-cert-filter="all" class="cert-filter-btn active px-3 py-1.5 rounded-full text-xs font-semibold bg-navy text-white dark:bg-tealtech dark:text-slate-950 transition-all">Todos</button>
+                        <button data-cert-filter="bi" class="cert-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech transition-all">BI &amp; Datos</button>
+                        <button data-cert-filter="ia" class="cert-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech transition-all">IA &amp; Python</button>
+                        <button data-cert-filter="ops" class="cert-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-tealtech transition-all">Operaciones &amp; Servicio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="certGrid">
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="bi">
+                    <div class="w-9 h-9 rounded-lg bg-tealtech/15 text-tealtech-dark dark:text-tealtech flex items-center justify-center mb-3"><i class="fa-solid fa-chart-area"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Power BI: Dashboard y análisis de proyectos reales</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Udemy</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="ops">
+                    <div class="w-9 h-9 rounded-lg bg-navy/10 dark:bg-blue-500/15 text-navy dark:text-blue-300 flex items-center justify-center mb-3"><i class="fa-solid fa-warehouse"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Logística: Gestión de almacenes y control de inventarios</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Udemy</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="bi">
+                    <div class="w-9 h-9 rounded-lg bg-tealtech/15 text-tealtech-dark dark:text-tealtech flex items-center justify-center mb-3"><i class="fa-solid fa-database"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Power BI básico, a fondo y Master DAX (avanzado)</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Universidad Nacional de Ingeniería (UNI)</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="bi">
+                    <div class="w-9 h-9 rounded-lg bg-tealtech/15 text-tealtech-dark dark:text-tealtech flex items-center justify-center mb-3"><i class="fa-solid fa-table"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Excel básico-intermedio y avanzado (Power Query)</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Universidad Nacional de Ingeniería (UNI)</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="ia">
+                    <div class="w-9 h-9 rounded-lg bg-warmbeige/20 text-warmbeige-dark dark:text-warmbeige-light flex items-center justify-center mb-3"><i class="fa-brands fa-python"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Python desde cero aplicado al análisis de datos</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Ant-Edu &quot;Educación Tecnológica&quot;</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="ops">
+                    <div class="w-9 h-9 rounded-lg bg-navy/10 dark:bg-blue-500/15 text-navy dark:text-blue-300 flex items-center justify-center mb-3"><i class="fa-solid fa-handshake"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Servicio al cliente y manejo de objeciones</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Instituto de Capacitación Empresarial</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="ia">
+                    <div class="w-9 h-9 rounded-lg bg-warmbeige/20 text-warmbeige-dark dark:text-warmbeige-light flex items-center justify-center mb-3"><i class="fa-solid fa-brain"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">IA y Machine Learning (estadística descriptiva)</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Ant-Edu &quot;Educación Tecnológica&quot;</p>
+                </div>
+
+                <div class="cert-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all print-card" data-cert-cat="ops">
+                    <div class="w-9 h-9 rounded-lg bg-navy/10 dark:bg-blue-500/15 text-navy dark:text-blue-300 flex items-center justify-center mb-3"><i class="fa-solid fa-desktop"></i></div>
+                    <h3 class="text-sm font-bold text-navy dark:text-white leading-snug">Operador en microcomputadoras</h3>
+                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">Colegio San Francisco Xavier Fe y Alegría</p>
+                </div>
+            </div>
+            <p id="noCertsMsg" class="hidden text-center text-sm text-slate-500 dark:text-slate-400 py-8">No se encontraron certificaciones con ese filtro.</p>
+        </section>
+
+        <!-- 6. REFERENCIAS PROFESIONALES -->
+        <section id="referencias" class="reveal scroll-mt-24">
+            <div class="mb-6">
+                <div class="flex items-center gap-2 text-tealtech-dark dark:text-tealtech font-semibold text-xs uppercase tracking-widest mb-1">
+                    <i class="fa-solid fa-address-book"></i> Respaldo Profesional
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy dark:text-white">Referencias Profesionales</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+                    <div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Ing. Daniela López</h3>
+                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Ejecutiva Préstamo Banca de Personas</p>
+                        <p class="text-xs font-semibold text-warmbeige-dark dark:text-warmbeige mt-0.5">Banco Lafise</p>
+                    </div>
+                    <button onclick="copyToClipboard('8731-5624', 'Teléfono de Ing. Daniela López copiado')" class="mt-5 w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-tealtech/15 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-navy dark:text-tealtech transition-colors">
+                        <span><i class="fa-solid fa-phone mr-2 text-tealtech-dark dark:text-tealtech"></i>8731-5624</span>
+                        <i class="fa-regular fa-copy text-xs opacity-70 no-print"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+                    <div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Ing. Willy Acuña</h3>
+                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Especialista de inteligencia de mercado</p>
+                        <p class="text-xs font-semibold text-warmbeige-dark dark:text-warmbeige mt-0.5">Compañía Cervecera de Nicaragua S.A.</p>
+                    </div>
+                    <button onclick="copyToClipboard('8244-9038', 'Teléfono de Ing. Willy Acuña copiado')" class="mt-5 w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-tealtech/15 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-navy dark:text-tealtech transition-colors">
+                        <span><i class="fa-solid fa-phone mr-2 text-tealtech-dark dark:text-tealtech"></i>8244-9038</span>
+                        <i class="fa-regular fa-copy text-xs opacity-70 no-print"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+                    <div>
+                        <h3 class="text-lg font-bold text-navy dark:text-white">Ing. Alejandra Navarro</h3>
+                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Jefe de Control de Inventario</p>
+                        <p class="text-xs font-semibold text-warmbeige-dark dark:text-warmbeige mt-0.5">Distribuidora Cesar Guerrero S.A.</p>
+                    </div>
+                    <button onclick="copyToClipboard('7717-6826', 'Teléfono de Ing. Alejandra Navarro copiado')" class="mt-5 w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-tealtech/15 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-navy dark:text-tealtech transition-colors">
+                        <span><i class="fa-solid fa-phone mr-2 text-tealtech-dark dark:text-tealtech"></i>7717-6826</span>
+                        <i class="fa-regular fa-copy text-xs opacity-70 no-print"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="no-print border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                &copy; 2026 <span class="font-semibold text-navy dark:text-white">Abraham Enrique Bravo Marenco</span>. Todos los derechos reservados.
+            </p>
+            <a href="#perfil" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-navy dark:text-tealtech bg-slate-100 dark:bg-slate-900 hover:bg-tealtech/20 border border-slate-200 dark:border-slate-800 transition-colors">
+                <i class="fa-solid fa-arrow-up"></i> Volver arriba
+            </a>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="no-print fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-navy dark:bg-tealtech text-white dark:text-slate-950 shadow-xl text-sm font-medium pointer-events-none">
+        <i class="fa-solid fa-circle-check text-tealtech dark:text-navy"></i>
+        <span id="toastMessage">Copiado al portapapeles</span>
+    </div>
+
+    <script>
+        // 1. Persistencia de Tema (Claro / Oscuro)
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                htmlEl.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('cv-theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+            localStorage.setItem('cv-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+
+        // 2. Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Copiar al portapapeles + Toast
+        let toastTimer;
+        function copyToClipboard(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copiado al portapapeles');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        // 4. Acordeón de Experiencia
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.accordion-icon');
+            content.classList.toggle('open');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 5. Filtro de Experiencia
+        const expFilterBtns = document.querySelectorAll('.exp-filter-btn');
+        const expItems = document.querySelectorAll('.exp-item');
+
+        expFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                expFilterBtns.forEach(b => {
+                    b.classList.remove('bg-navy', 'text-white', 'dark:bg-tealtech', 'dark:text-slate-950', 'shadow-sm');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.add('bg-navy', 'text-white', 'dark:bg-tealtech', 'dark:text-slate-950', 'shadow-sm');
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+
+                const filter = btn.dataset.filter;
+                expItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 6. Filtro de Habilidades
+        const skillTabBtns = document.querySelectorAll('.skill-tab-btn');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        skillTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                skillTabBtns.forEach(b => {
+                    b.classList.remove('bg-navy', 'text-white', 'dark:bg-tealtech', 'dark:text-slate-950', 'shadow-sm');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.add('bg-navy', 'text-white', 'dark:bg-tealtech', 'dark:text-slate-950', 'shadow-sm');
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+
+                const tab = btn.dataset.skillTab;
+                skillCards.forEach(card => {
+                    if (tab === 'all' || card.dataset.skillCat === tab) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 7. Buscador y filtro de Certificaciones
+        const certSearch = document.getElementById('certSearch');
+        const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+        const certCards = document.querySelectorAll('.cert-card');
+        const noCertsMsg = document.getElementById('noCertsMsg');
+        let activeCertCat = 'all';
+
+        function filterCerts() {
+            const query = certSearch.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            certCards.forEach(card => {
+                const catMatch = activeCertCat === 'all' || card.dataset.certCat === activeCertCat;
+                const textMatch = card.textContent.toLowerCase().includes(query);
+                if (catMatch && textMatch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            noCertsMsg.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        certSearch.addEventListener('input', filterCerts);
+        certFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                certFilterBtns.forEach(b => {
+                    b.classList.remove('bg-navy', 'text-white', 'dark:bg-tealtech', 'dark:text-slate-950');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                });
+                btn.classList.add('bg-navy', 'text-white', 'dark:bg-tealtech', 'dark:text-slate-950');
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                activeCertCat = btn.dataset.certFilter;
+                filterCerts();
+            });
+        });
+
+        // 8. Animaciones Reveal y Barras de Habilidades al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width;
+                    });
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+```[cite: 4, 5]
